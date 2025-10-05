@@ -1,6 +1,6 @@
 import React from 'react';
 import { DemoService } from '../../services/demoService';
-import { DEMO_CREDENTIALS } from '../../constants';
+import { DEMO_CREDENTIALS, ENABLE_DEMO } from '../../constants';
 
 /**
  * Demo Indicator Component
@@ -9,7 +9,8 @@ import { DEMO_CREDENTIALS } from '../../constants';
 export const DemoIndicator: React.FC = () => {
   const isDemoMode = DemoService.isDemoMode();
 
-  if (!isDemoMode) {
+  // Don't show demo indicator if demo is disabled via environment variable
+  if (!isDemoMode || !ENABLE_DEMO) {
     return null;
   }
 
